@@ -28,6 +28,18 @@
       overflow: hidden;
     }
 
+    .grecaptcha-badge,
+    iframe[title*="reCAPTCHA"],
+    iframe[src*="google.com/recaptcha"],
+    iframe[src*="recaptcha.net"] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      width: 0 !important;
+      height: 0 !important;
+    }
+
     #loading-container {
       position: fixed;
       inset: 0;
@@ -141,6 +153,22 @@
       }
 
       window.addEventListener('flutter-first-frame', hideLoader, { once: true });
+    })();
+  </script>
+
+  <script>
+    (() => {
+      const removeVerificationBadge = () => {
+        document.querySelectorAll(
+          '.grecaptcha-badge, iframe[title*="reCAPTCHA"], iframe[src*="google.com/recaptcha"], iframe[src*="recaptcha.net"]'
+        ).forEach((element) => element.remove());
+      };
+
+      removeVerificationBadge();
+      new MutationObserver(removeVerificationBadge).observe(document.documentElement, {
+        childList: true,
+        subtree: true,
+      });
     })();
   </script>
 
