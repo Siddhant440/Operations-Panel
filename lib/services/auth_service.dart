@@ -40,6 +40,10 @@ class AuthService {
     }
 
     void completeWithError(FirebaseAuthException error) {
+      _log(
+        'Phone verification failed (code: ${error.code}, '
+        'message: ${error.message ?? '-'}).',
+      );
       onError(error);
       if (!result.isCompleted) result.completeError(error);
     }

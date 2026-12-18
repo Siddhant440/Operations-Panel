@@ -153,21 +153,6 @@
     })();
   </script>
 
-  <script>
-    (() => {
-      const removeVerificationBadge = () => {
-        document.querySelectorAll('.grecaptcha-badge')
-          .forEach((element) => element.remove());
-      };
-
-      removeVerificationBadge();
-      new MutationObserver(removeVerificationBadge).observe(document.documentElement, {
-        childList: true,
-        subtree: true,
-      });
-    })();
-  </script>
-
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>

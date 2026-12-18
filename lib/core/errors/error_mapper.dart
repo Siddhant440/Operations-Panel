@@ -147,6 +147,16 @@ class ErrorMapper {
           stackTrace: stackTrace,
           code: error.code,
         );
+      case 'cancelled':
+      case 'canceled':
+        return AuthException(
+          message:
+              'Phone verification was cancelled. Request a new OTP and try again.',
+          technicalMessage: '${error.code}: ${error.message}',
+          cause: error,
+          stackTrace: stackTrace,
+          code: error.code,
+        );
       case 'user-disabled':
         return AuthException(
           message: 'This account is inactive. Contact an administrator.',
