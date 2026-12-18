@@ -28,10 +28,7 @@
       overflow: hidden;
     }
 
-    .grecaptcha-badge,
-    iframe[title*="reCAPTCHA"],
-    iframe[src*="google.com/recaptcha"],
-    iframe[src*="recaptcha.net"] {
+    .grecaptcha-badge {
       display: none !important;
       visibility: hidden !important;
       opacity: 0 !important;
@@ -159,9 +156,8 @@
   <script>
     (() => {
       const removeVerificationBadge = () => {
-        document.querySelectorAll(
-          '.grecaptcha-badge, iframe[title*="reCAPTCHA"], iframe[src*="google.com/recaptcha"], iframe[src*="recaptcha.net"]'
-        ).forEach((element) => element.remove());
+        document.querySelectorAll('.grecaptcha-badge')
+          .forEach((element) => element.remove());
       };
 
       removeVerificationBadge();
